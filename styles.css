@@ -1,20 +1,24 @@
 @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap");
 
 :root {
-  --color-paper: #f7f6f2;
-  --color-card: #ffffff;
-  --color-ink: #141414;
-  --color-slate: #52565e;
-  --color-vermilion: #c82d0d;
+  /* Strictly 5 Palette Colors */
+  --color-paper: #f5f4f0;      /* Poster Paper — open editorial canvas */
+  --color-card: #ffffff;       /* Pure White — crisp print mat & text on dark/accent */
+  --color-ink: #141414;        /* Charcoal Ink — primary ink, rules, dark slabs, footer */
+  --color-slate: #4d5159;      /* Slate Secondary — captions & metadata on light surfaces */
+  --color-vermilion: #c82d0d;  /* Signal Vermilion — full-bleed hero, accent rules, CTA */
 
+  /* Alpha Hairlines Derived Exclusively from Palette Colors */
   --color-rule: rgb(20 20 20 / 0.16);
   --color-dark-rule: rgb(245 244 240 / 0.2);
-  --color-hero-rule: rgb(255 255 255 / 0.3);
-  --color-nav-bg: rgb(247 246 242 / 0.94);
+  --color-hero-rule: rgb(255 255 255 / 0.32);
+  --color-nav-bg: rgb(245 244 240 / 0.96);
 
+  /* Strictly 2 Complementary Font Families */
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
+  /* 8px-Multiple Spacing Scale */
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -28,11 +32,16 @@
   --space-12: 96px;
   --space-14: 112px;
 
+  /* Shared Grid & Bleed Geometry */
   --container-max: 1600px;
-  --outer-margin: var(--space-3);
+  --outer-margin: var(--space-3); /* 24px mobile breathable side margin */
   --gutter-pad: max(var(--outer-margin), calc((100% - var(--container-max)) / 2));
-  --nav-height: 60px;
+  --nav-height: 64px; /* Mobile bottom icon dock height */
 }
+
+/* ==========================================================================
+   Base Reset & Editorial Typography
+   ========================================================================== */
 
 *,
 *::before,
@@ -45,16 +54,21 @@ html {
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-size: 100%;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
-  padding: 0 0 var(--nav-height);
+  padding: 0 0 calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
+  font-weight: 400;
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 h1,
@@ -68,23 +82,26 @@ dt {
 
 h1 {
   font-weight: 800;
-  font-size: clamp(2.4rem, 6vw, 5rem);
-  line-height: 0.96;
+  font-size: clamp(2.5rem, 6.2vw, 5.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
 }
 
 h2 {
   font-weight: 800;
-  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
-  line-height: 1.05;
+  font-size: clamp(1.875rem, 2.8vw, 2.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
 }
 
 h3,
 dt {
   font-weight: 700;
-  font-size: clamp(1.4rem, 2vw, 1.9rem);
-  line-height: 1.15;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -98,11 +115,19 @@ a {
   text-decoration-color: var(--color-vermilion);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
 
 a:hover {
   color: var(--color-card);
   background-color: var(--color-vermilion);
+  text-decoration-color: var(--color-vermilion);
+}
+
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-vermilion);
+  outline-offset: 3px;
 }
 
 img {
@@ -111,6 +136,52 @@ img {
   height: auto;
 }
 
+/* Offset Anchor Landings (Mobile: modest top breathing room; Desktop: below fixed top bar) */
+header#top[id],
+main#main section[id],
+main#main article[id],
+main#main aside[id],
+footer[id] {
+  scroll-margin-top: var(--space-3);
+}
+
+/* ==========================================================================
+   Skip Link (Keyboard Accessible Jump Above Fixed Navbar)
+   ========================================================================== */
+
+body > a[href="#main"] {
+  position: fixed;
+  top: var(--space-1);
+  left: var(--space-2);
+  z-index: 200;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-ink);
+  color: var(--color-card);
+  border: 2px solid var(--color-vermilion);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transform: translateY(-240%);
+}
+
+body > a[href="#main"]:focus,
+body > a[href="#main"]:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid var(--color-vermilion);
+  outline-offset: 2px;
+}
+
+body > a[href="#main"]:hover {
+  background-color: var(--color-vermilion);
+  color: var(--color-card);
+}
+
+/* ==========================================================================
+   Full-Bleed Signal Vermilion Masthead (#top)
+   ========================================================================== */
+
 header#top {
   width: 100%;
   background-color: var(--color-vermilion);
@@ -118,17 +189,24 @@ header#top {
   border-bottom: 3px solid var(--color-ink);
   padding: var(--space-8) var(--gutter-pad) var(--space-7);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: var(--space-3);
 }
 
 header#top > h1 {
+  width: 100%;
+  max-width: none;
   color: var(--color-card);
 }
 
 header#top > p {
-  padding-top: var(--space-2);
+  width: 100%;
+  max-width: none;
+  padding-top: var(--space-3);
   border-top: 1px solid var(--color-hero-rule);
   color: var(--color-card);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
 }
