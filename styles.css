@@ -788,12 +788,12 @@ footer#image-credits a[href="#top"]:focus-visible {
 }
 
 /* ==========================================================================
-   Tablet & Desktop 12-Column Editorial Grid
+   Tablet Refinement (>= 768px)
    ========================================================================== */
 
 @media (min-width: 768px) {
   :root {
-    --outer-margin: var(--space-5);
+    --outer-margin: var(--space-5); /* 40px tablet margin */
   }
 
   body {
@@ -802,15 +802,20 @@ footer#image-credits a[href="#top"]:focus-visible {
   }
 }
 
+/* ==========================================================================
+   Desktop 12-Column Editorial Grid (>= 1024px)
+   Generous Side Margins, Full-Span Header, Zigzag Spreads, Full-Bleed Footer
+   ========================================================================== */
+
 @media (min-width: 1024px) {
   :root {
-    --outer-margin: var(--space-6);
+    --outer-margin: var(--space-6); /* 48px desktop outer margin */
     --nav-height: 56px;
   }
 
   body {
     padding: var(--nav-height) 0 0;
-    font-size: 1.125rem;
+    font-size: 1.125rem; /* 18px */
     line-height: 1.65;
   }
 
@@ -822,6 +827,7 @@ footer#image-credits a[href="#top"]:focus-visible {
     scroll-margin-top: calc(var(--nav-height) + var(--space-3));
   }
 
+  /* Desktop: Full-Width Top Text Navbar */
   header#top > nav {
     top: 0;
     bottom: auto;
@@ -865,6 +871,29 @@ footer#image-credits a[href="#top"]:focus-visible {
     border-bottom-color: var(--color-vermilion);
   }
 
+  header#top > nav a:focus-visible {
+    background-color: var(--color-ink);
+    color: var(--color-card);
+    border-bottom-color: var(--color-vermilion);
+    outline: 3px solid var(--color-vermilion);
+    outline-offset: 2px;
+  }
+
+  /* Desktop Active Clicked-Section Indicator (Clean Vermilion Underline, No Mobile Box) */
+  body:has(#introduction:target) header#top > nav a[href="#introduction"],
+  body:has(#techniques:target) header#top > nav a[href="#techniques"],
+  body:has(#design-terms:target) header#top > nav a[href="#design-terms"],
+  body:has(#pre-export-checklist:target) header#top > nav a[href="#pre-export-checklist"],
+  body:has(#image-credits:target) header#top > nav a[href="#image-credits"] {
+    background-color: transparent;
+    color: var(--color-vermilion);
+    border-bottom-color: var(--color-vermilion);
+    transform: none;
+    box-shadow: none;
+    animation: none;
+  }
+
+  /* Generous Full-Bleed Hero Masthead */
   header#top {
     padding: var(--space-14) var(--gutter-pad) var(--space-12);
     row-gap: var(--space-5);
@@ -882,6 +911,7 @@ footer#image-credits a[href="#top"]:focus-visible {
     row-gap: var(--space-10);
   }
 
+  /* Breathable Introduction: 7-col Open Copy + 5-col Charcoal Quote Monolith */
   section#introduction {
     grid-column: 1 / -1;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -925,6 +955,7 @@ footer#image-credits a[href="#top"]:focus-visible {
     padding: var(--space-1) var(--space-5) var(--space-7);
   }
 
+  /* Techniques: Alternating Zigzag Spreads (Odd: Text L / Img R, Even: Img L / Text R) */
   article#techniques {
     grid-column: 1 / -1;
   }
@@ -938,6 +969,7 @@ footer#image-credits a[href="#top"]:focus-visible {
     align-items: center;
   }
 
+  /* ODD (#technique-1, #technique-3, #technique-5): Left Text (cols 1-5) | Right Image (cols 6-12) */
   article#techniques > section:nth-of-type(odd) > h3 {
     grid-column: 1 / span 5;
     grid-row: 1;
@@ -957,6 +989,7 @@ footer#image-credits a[href="#top"]:focus-visible {
     align-self: center;
   }
 
+  /* EVEN (#technique-2, #technique-4): Left Image (cols 1-7) | Right Text (cols 8-12) */
   article#techniques > section:nth-of-type(even) > figure {
     margin: 0;
     grid-column: 1 / span 7;
@@ -976,6 +1009,7 @@ footer#image-credits a[href="#top"]:focus-visible {
     align-self: start;
   }
 
+  /* Bottom Editorial Row: 7-col Open Glossary + 5-col Charcoal Checklist Panel */
   section#design-terms {
     grid-column: 1 / span 7;
     padding-right: var(--space-2);
@@ -986,6 +1020,7 @@ footer#image-credits a[href="#top"]:focus-visible {
     padding: var(--space-5) var(--space-4);
   }
 
+  /* Full-Bleed Footer: Structured Two-Column Editorial Footer */
   footer#image-credits {
     padding: var(--space-6) var(--gutter-pad) var(--space-6);
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1004,5 +1039,33 @@ footer#image-credits a[href="#top"]:focus-visible {
     grid-row: 1 / span 5;
     align-self: center;
     padding-top: 0;
+  }
+}
+
+@media (min-width: 1360px) {
+  :root {
+    --outer-margin: var(--space-7); /* 56px outer margins at 1440px */
+  }
+
+  header#top > nav a {
+    font-size: 0.875rem;
+    letter-spacing: -0.005em;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Preference
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
